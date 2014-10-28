@@ -71,19 +71,6 @@ Execute the run.php script without any options or with the --help option to see 
 * --linecount: Generates a new XML file in the JavaNCSS format that will contain informations about the number of classes, functions, lines of code and lines of comment of the analysed project.
 * --lang: Change the language file. You can add your own language file in the 'Lang' directory.
 
-
-# Using PHPCheckstyle with ANT
-
-See [UsingWithANT Using PHPCheckstyle with ANT].
-
-# Using PHPCheckstyle with Eclipse
-
-See [UsingWithEclipse Using PHPCheckstyle with Eclipse].
-
-# Using PHPCheckstyle with Hudson / Jenkins
-
-See [UsingWithJenkins Using PHPCheckstyle with Hudson / Jenkins].
-
 # Using PHPCheckstyle as a web interface
 
 If PHPCheckstyle is located on the same web server as the code that you want to check, you can call directly the "index.php" page and use your browser to launch the analysis. 
@@ -117,4 +104,4 @@ class MyDataObject {
    var $myProperty;
 
 }
-````
+```
