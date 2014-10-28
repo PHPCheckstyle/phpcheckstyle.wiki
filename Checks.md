@@ -78,9 +78,11 @@ Tests that every function and class is immediately preceded by a docblock. A pro
 ### mandatoryHeader 
 Check for the presence of a mandatory header at the beginning of each file.
 
-`/**
+`
+/**
   * Header : Copyright notice ...
-  */`
+  */
+`
 
 ## Indentation 
 
@@ -111,49 +113,47 @@ Same example, if the open curly bracket was supposed to be on the new line:
 Checks the position of the close curly brace (Should always be on a new line).
 
 
-### funcDefinitionOpenCurly == 
+### funcDefinitionOpenCurly
 This is similar to "controlStructOpenCurly" explained above. Except that this is for function definition and the default value of "position" is new line ("nl").
 * Property position (sl/nl)
 
-### controlStructElse == 
+### controlStructElse
 Checks the position of the else after the end of the if statement. 
 * Property position (sl/nl)
 
 Same line :
-{{{
-if ($ret === false) {
+`if ($ret === false) {
     // statements
 } else {
-}
-}}}
+}`
+
 
 New line :
-{{{
-if ($ret === false) {
+`if ($ret === false) {
     // statements
 } 
 else {
-}
-}}}
+}`
+
 
 ## Quotes 
 
-### preferQuotes == 
+### preferQuotes
 Defines the prefered style for quotes ("single" or "double").
 
 ## Spaces 
 
-### spaceAfterControlStmt == 
+### spaceAfterControlStmt
 Tests that the control statements ("if", "else", "while", "for", etc.) are followed by a space before the opening parenthesis. PEAR standard stipulates this to distinguish it from function calls.
 
-### noSpaceAfterFunctionName 
+### noSpaceAfterFunctionName
 Check that there is no space after a function name in a function call.
 
-### checkWhiteSpaceAfter == 
+### checkWhiteSpaceAfter
 heck for the (required) presence of a white space after some tokens (like ,). 
 * A list of exceptions can be defined for this test.
 
-### checkWhiteSpaceBefore == 
+### checkWhiteSpaceBefore
 Check for the (required) presence of a white space before some tokens.
 * A list of exceptions can be defined for this test.
 
@@ -161,27 +161,26 @@ Check for the (required) presence of a white space before some tokens.
 Check that there is no space before before some tokens.
 * A list of exceptions can be defined for this test.
 
-### noSpaceAfterToken 
+### noSpaceAfterToken
 Check that there is no space after some tokens.
 * A list of exceptions can be defined for this test.
 
 
 ## Metrics 
 
-
-### lineLength == 
+### lineLength
 Tests for long lines (except for comments) and reports error if a line exceeds the value of "maxLineLength" property.
 * Proprety maxLineLength (default = 80).
 
-### functionLength == 
+### functionLength
 Checks that the lenght (in lines) of a function doesn't pass the max value.
   * Proprety maxLength (default = 150).
 
-### functionMaxParameters == 
+### functionMaxParameters
 Checks for excessive parameters in a function declaration.
   * Proprety maxParameters(default = 4).
 
-### cyclomaticComplexity == 
+### cyclomaticComplexity
 Calculates a simple cyclomatic complexity value for the functions.
 The level of complexity that raise a warning or an error can be defined.
 See [http://www.aivosto.com/project/help/pm-complexity.html Cyclomatic Complexity]
@@ -209,7 +208,7 @@ See the list of PHP tokens [http://www.php.net/manual/en/tokens.php here]
 ## Other 
 
 
-### defaultValuesOrder == 
+### defaultValuesOrder
 Tests that all the arguments of a function with default values are placed at the end of the list of arguments.
 
 ### checkSilencedError 
@@ -279,13 +278,11 @@ Detect unused function parameters.
 Detect unused code (after return or throw).
 
 Exemple:
-{{{
-function foo { 
+`function foo { 
   // do something
   return;
   // do something else
-}
-}}}
+}`
 
 
 
@@ -296,11 +293,9 @@ function foo {
 Avoid using a count/sizeof function inside a loop.
 
 Exemple:
-{{{
-while ($a < count($b)) { 
+`while ($a < count($b)) { 
   // do something
-}
-}}}
+}`
 
 ## Deprecation 
 
@@ -308,9 +303,8 @@ while ($a < count($b)) {
 Check for deprecated methods in PHP and propose some replacement.
 
 Exemple:
-{{{
-split($a);
-}}}
+`split($a);`
+
 
 * Function split is deprecated since PHP 5.3, use explode($pattern, $string) or preg_split('@'.$pattern.'@', $string) instead
 
@@ -321,12 +315,11 @@ split($a);
 Check for the presence of comparison operators that should be replaced by strict comparisons.
 
 Exemple:
-{{{
-if ($a != '0')
+`if ($a != '0')
 
 // should be
-if ($a !== '0')
-}}}
+if ($a !== '0')`
+
 
 ## Aliases 
 
@@ -335,9 +328,9 @@ if ($a !== '0')
 Check for methods that have been deprecated and are an alias of another method in PHP.
 
 Exemple:
-{{{
+`
 die;
 
 // should be
 exit()
-}}}
+`
