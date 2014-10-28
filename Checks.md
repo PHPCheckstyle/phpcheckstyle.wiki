@@ -78,9 +78,11 @@ Tests that every function and class is immediately preceded by a docblock. A pro
 ### mandatoryHeader 
 Check for the presence of a mandatory header at the beginning of each file.
 
-` /**`
-  `* Header : Copyright notice ...`
-  `*/`
+```php 
+/**
+ * Header : Copyright notice ...
+ */
+```
 
 
 ## Indentation 
@@ -98,15 +100,19 @@ Tests for the location of the open curly bracket for a control structure. Defaul
 * Property position (sl/nl)
 
 Exemple: open curly bracket on the same line:
-`if ($ret === false) {
+```php 
+if ($ret === false) {
     // statements
-}`
+}
+```
 
 Same example, if the open curly bracket was supposed to be on the new line:
-`if ($ret === false) 
+```php 
+if ($ret === false) 
 {
     // statements
-}`
+}
+```
 
 ### controlCloseCurly 
 Checks the position of the close curly brace (Should always be on a new line).
@@ -121,18 +127,21 @@ Checks the position of the else after the end of the if statement.
 * Property position (sl/nl)
 
 Same line :
-`if ($ret === false) {
+```php 
+if ($ret === false) {
     // statements
 } else {
-}`
-
+}
+```
 
 New line :
-`if ($ret === false) {
+```php
+if ($ret === false) {
     // statements
 } 
 else {
-}`
+}
+```
 
 
 ## Quotes 
@@ -277,14 +286,13 @@ Detect unused function parameters.
 Detect unused code (after return or throw).
 
 Exemple:
-`function foo { 
+```php
+function foo { 
   // do something
   return;
   // do something else
-}`
-
-
-
+}
+```
 
 ## Optimisation 
 
@@ -292,9 +300,11 @@ Exemple:
 Avoid using a count/sizeof function inside a loop.
 
 Exemple:
-`while ($a < count($b)) { 
+```php
+while ($a < count($b)) { 
   // do something
-}`
+}
+```
 
 ## Deprecation 
 
@@ -302,7 +312,9 @@ Exemple:
 Check for deprecated methods in PHP and propose some replacement.
 
 Exemple:
-`split($a);`
+```php
+split($a);
+```
 
 
 * Function split is deprecated since PHP 5.3, use explode($pattern, $string) or preg_split('@'.$pattern.'@', $string) instead
@@ -314,11 +326,12 @@ Exemple:
 Check for the presence of comparison operators that should be replaced by strict comparisons.
 
 Exemple:
-`if ($a != '0')
+```php
+if ($a != '0')
 
 // should be
-if ($a !== '0')`
-
+if ($a !== '0')
+```
 
 ## Aliases 
 
@@ -327,9 +340,9 @@ if ($a !== '0')`
 Check for methods that have been deprecated and are an alias of another method in PHP.
 
 Exemple:
-`
+```php
 die;
 
 // should be
 exit()
-`
+```
