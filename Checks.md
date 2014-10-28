@@ -78,11 +78,10 @@ Tests that every function and class is immediately preceded by a docblock. A pro
 ### mandatoryHeader 
 Check for the presence of a mandatory header at the beginning of each file.
 
-`
-/**
-  * Header : Copyright notice ...
-  */
-`
+` /**`
+  `* Header : Copyright notice ...`
+  `*/`
+
 
 ## Indentation 
 
@@ -183,13 +182,13 @@ Checks for excessive parameters in a function declaration.
 ### cyclomaticComplexity
 Calculates a simple cyclomatic complexity value for the functions.
 The level of complexity that raise a warning or an error can be defined.
-See [http://www.aivosto.com/project/help/pm-complexity.html Cyclomatic Complexity]
+See [Cyclomatic Complexity](http://www.aivosto.com/project/help/pm-complexity.html)
 
   * Proprety warningLevel (default = 10).
   * Proprety errorLevel(default = 20).
 
 ### npathComplexity
-Calculates the NPath complexity (see [http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/ NPath complexity explained]).
+Calculates the NPath complexity (see [NPath complexity explained](http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/)).
 
   * Proprety warningLevel (default = 100).
   * Proprety errorLevel(default = 200).
@@ -198,11 +197,11 @@ Calculates the NPath complexity (see [http://codingswag.ghost.io/cyclomatic-and-
 
 ### checkProhibitedFunctions 
 Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for exemple "exec").
-See the list of PHP functions [http://www.php.net/manual/en/indexes.php here]
+See the list of PHP functions [here](http://www.php.net/manual/en/indexes.php)
 
 ### checkProhibitedTokens 
 Checks for prohibited tokens. List the PHP tokens that are forbidden.
-See the list of PHP tokens [http://www.php.net/manual/en/tokens.php here]
+See the list of PHP tokens [here](http://www.php.net/manual/en/tokens.php)
 
 
 ## Other 
