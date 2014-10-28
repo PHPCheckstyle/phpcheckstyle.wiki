@@ -40,7 +40,7 @@ cd phpcheckstyle
 php run.php --src "php source directory/file"
 ```
 
-=== Command line Options ===
+## Command line Options
 
 Execute the run.php script without any options or with the --help option to see the supported command line options.
 ```
@@ -62,13 +62,15 @@ Execute the run.php script without any options or with the --help option to see 
        --help         Display this usage information.  
 ```
 
-  * --src: Specifies the php source file. Or a directory under which the php source files reside. If a directory is specified then all the php files within that directory will be processed (unless the a file or subdirectory is in the --exclude list)
-  * --exclude: Excludes the specified file or directory from processing. Specify multiple times for more than one file/directory
-  * --outdir: The directory where the checkstyle report is to be stored. The default is ./style-report.
-  * --format: Can be "html", "text", "xml" and/or "console". Default is "html". The report is generated in the file outdir/index.html in case of "html" format or outdir/style-report.txt in case of "text" format. The "console" mode can be used to interact with tools that analyse the output of the console like the DLTK tools of Eclipse. The xml output can be used with tools like the Hudson/Jenkins violations plugin. If multiple formats are selected, they should be separated with a comma.
-  * --config: Allow to specify the name of the configuration file used. The config file must be placed in the "config" directory.
-  * --debug: Generates some debug information about the code analysed (it shows the tokens found, this is very verbose).
-  * --linecount: Generates a new XML file in the JavaNCSS format that will contain informations about the number of classes, functions, lines of code and lines of comment of the analysed project.
+* --src: Specifies the php source file. Or a directory under which the php source files reside. If a directory is specified then all the php files within that directory will be processed (unless the a file or subdirectory is in the --exclude list)
+* --exclude: Excludes the specified file or directory from processing. Specify multiple times for more than one file/directory
+* --outdir: The directory where the checkstyle report is to be stored. The default is ./style-report.
+* --format: Can be "html", "text", "xml" and/or "console". Default is "html". The report is generated in the file outdir/index.html in case of "html" format or outdir/style-report.txt in case of "text" format. The "console" mode can be used to interact with tools that analyse the output of the console like the DLTK tools of Eclipse. The xml output can be used with tools like the Hudson/Jenkins violations plugin. If multiple formats are selected, they should be separated with a comma.
+* --config: Allow to specify the name of the configuration file used. The config file must be placed in the "config" directory.
+* --debug: Generates some debug information about the code analysed (it shows the tokens found, this is very verbose).
+* --linecount: Generates a new XML file in the JavaNCSS format that will contain informations about the number of classes, functions, lines of code and lines of comment of the analysed project.
+* --lang: Change the language file. You can add your own language file in the 'Lang' directory.
+
 
 # Using PHPCheckstyle with ANT
 
