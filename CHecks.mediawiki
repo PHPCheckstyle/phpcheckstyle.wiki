@@ -1,6 +1,6 @@
 #summary PHPCheckstyle list of available check rules
 
-The configuration file used by default is config/default.xml. 
+The configuration file used by default is `config/default.xml.`
 
 You customize this to suit it to specific coding convention by creating a new configuration file and commenting/uncommenting some tests. 
 
@@ -8,7 +8,7 @@ For some tests, you can list some exceptions when you don't want the test to be 
 
 You can also edit the level of severity of each test by adding a "level" attribute in the XML configuration file.
 
-The list of available tests is detailled below.
+The list of available tests is detailed below.
 
 
 = Naming =
@@ -61,7 +61,7 @@ Test if a PHP closing file is present at the end of a file (which is not recomme
 
 == noFileFinishHTML ==
 Test if a file finish with some inner HTML.
-This could be OK for some files likes view (in a MVC framework) but could provoque a "header already sent" error in some cases.
+This could be OK for some files likes view (in a MVC framework) but could provoke a "header already sent" error in some cases.
 
 == phpTagsStartLine ==
 Check the the PHP tags are always at the beginning of a line.
@@ -103,7 +103,7 @@ Tests for the location of the open curly bracket for a control structure. Defaul
 
 * Property position (sl/nl)
 
-Exemple: open curly bracket on the same line:
+Example: open curly bracket on the same line:
 {{{
 if ($ret === false) {
     // statements
@@ -150,7 +150,7 @@ else {
 = Quotes =
 
 == preferQuotes == 
-Defines the prefered style for quotes ("single" or "double").
+Defines the preferred style for quotes ("single" or "double").
 
 = Spaces =
 
@@ -182,34 +182,34 @@ Check that there is no space after some tokens.
 
 == lineLength == 
 Tests for long lines (except for comments) and reports error if a line exceeds the value of "maxLineLength" property.
-* Proprety maxLineLength (default = 80).
+* Property maxLineLength (default = 80).
 
 == functionLength == 
-Checks that the lenght (in lines) of a function doesn't pass the max value.
-  * Proprety maxLength (default = 150).
+Checks that the length (in lines) of a function doesn't pass the max value.
+  * Property maxLength (default = 150).
 
 == functionMaxParameters == 
 Checks for excessive parameters in a function declaration.
-  * Proprety maxParameters(default = 4).
+  * Property maxParameters(default = 4).
 
 == cyclomaticComplexity == 
 Calculates a simple cyclomatic complexity value for the functions.
 The level of complexity that raise a warning or an error can be defined.
 See [http://www.aivosto.com/project/help/pm-complexity.html Cyclomatic Complexity]
 
-  * Proprety warningLevel (default = 10).
-  * Proprety errorLevel(default = 20).
+  * Property warningLevel (default = 10).
+  * Property errorLevel(default = 20).
 
 == npathComplexity==
 Calculates the NPath complexity (see [http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/ NPath complexity explained]).
 
-  * Proprety warningLevel (default = 100).
-  * Proprety errorLevel(default = 200).
+  * Property warningLevel (default = 100).
+  * Property errorLevel(default = 200).
 
 = Prohibited =
 
 == checkProhibitedFunctions ==
-Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for exemple "exec").
+Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for example "exec").
 See the list of PHP functions [http://www.php.net/manual/en/indexes.php here]
 
 == checkProhibitedTokens ==
@@ -289,7 +289,7 @@ Detect unused function parameters.
 == checkUnusedCode ==
 Detect unused code (after return or throw).
 
-Exemple:
+Example:
 {{{
 function foo { 
   // do something
@@ -306,7 +306,7 @@ function foo {
 == functionInsideLoop ==
 Avoid using a count/sizeof function inside a loop.
 
-Exemple:
+Example:
 {{{
 while ($a < count($b)) { 
   // do something
@@ -318,7 +318,7 @@ while ($a < count($b)) {
 == checkDeprecation ==
 Check for deprecated methods in PHP and propose some replacement.
 
-Exemple:
+Example:
 {{{
 split($a);
 }}}
@@ -331,7 +331,7 @@ split($a);
 
 Check for the presence of comparison operators that should be replaced by strict comparisons.
 
-Exemple:
+Example:
 {{{
 if ($a != '0')
 
@@ -345,7 +345,7 @@ if ($a !== '0')
 
 Check for methods that have been deprecated and are an alias of another method in PHP.
 
-Exemple:
+Example:
 {{{
 die;
 
