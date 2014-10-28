@@ -102,7 +102,7 @@ The identifier of the rule is displayed as a tooltip in the generated HTML repor
 
 ```php
 /**
- * This is a data objet without getter or setter.
+ * This is a data object without getter or setter.
  *
  * @package classes
  * @SuppressWarnings checkUnusedVariables
