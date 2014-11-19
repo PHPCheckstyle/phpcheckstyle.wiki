@@ -270,6 +270,12 @@ With the exception of for iterators, all assignments should occur in their own t
 ### oneClassPerFile 
 Check that there is only one class declaration per PHP file.
 
+### variableVariable
+Avoid using variable variables (like $$a).
+
+### thisInStatic
+$this cannot be used inside a static function.
+
 ## Unused 
 
 ### checkUnusedPrivateFunctions 
