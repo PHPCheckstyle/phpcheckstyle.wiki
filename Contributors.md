@@ -7,6 +7,7 @@ Other contributors are:
 * Ashwin Kumar
 * Charles Marion
 * Jens Radtke
+* Johnny Ping Zhou
 * Joshua Kaiser
 * Justin Creasey
 * Maximilian Pachl
