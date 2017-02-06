@@ -14,6 +14,7 @@ Other contributors are:
 * Mithesh Kavrani
 * Stéphane Roger
 * Sylvain Galopin
+* Alexis Côté
 
 ## How to contribute
 The prefered way to contribute to the project is by using the [issues](https://github.com/phpcheckstyle/phpcheckstyle/issues) page of the project.
