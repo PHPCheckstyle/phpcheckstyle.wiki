@@ -14,6 +14,7 @@ Other contributors are:
 * Mithesh Kavrani
 * Stéphane Roger
 * Sylvain Galopin
+* Rodrigo Prado
 * Alexis Côté
 
 ## How to contribute
