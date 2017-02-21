@@ -69,7 +69,8 @@ Check the the PHP tags are always at the beginning of a line.
 Tests and reports and error if there is a shell/perl style comment (that starts with '#').
 
 ### docBlocks
-Tests that every function and class is immediately preceded by a docblock. A property "excludePrivateMembers" can be set if you want to disable docblocks for private member functions. You can also disable the check for some functions by using an exception with the name of the function.
+Tests that every function and class is immediately preceded by a docblock. A property "excludePrivateMembers" can be set if you want to disable docblocks for private member functions. If the docBlocks contains "@inheritdoc" then all the checks are disabled.
+You can also disable the check for some functions by using an exception with the name of the function.
   * Property excludePrivateMembers (true / false)
   * Property testReturn (true / false)
   * Property testParam (true / false)
@@ -287,6 +288,7 @@ This one is a bit experimental and can generate false positives (variables decla
 
 ### checkUnusedFunctionParameters 
 Detect unused function parameters.
+If the docBlocks of the function contains "@inheritdoc" then this check is disabled.
 
 ### checkUnusedCode 
 Detect unused code (after return or throw).
