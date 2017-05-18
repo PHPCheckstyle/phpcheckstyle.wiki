@@ -100,7 +100,7 @@ Tests for the location of the open curly bracket for a control structure. Defaul
 
 * Property position (sl/nl)
 
-Exemple: open curly bracket on the same line:
+Example: open curly bracket on the same line:
 ```php 
 if ($ret === false) {
     // statements
@@ -206,7 +206,7 @@ Calculates the NPath complexity (see [NPath complexity explained](http://codings
 ## Prohibited 
 
 ### checkProhibitedFunctions 
-Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for exemple "exec").
+Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for example "exec").
 See the list of PHP functions [here](http://www.php.net/manual/en/indexes.php)
 
 ### checkProhibitedTokens 
@@ -293,7 +293,7 @@ If the docBlocks of the function contains "@inheritdoc" then this check is disab
 ### checkUnusedCode 
 Detect unused code (after return or throw).
 
-Exemple:
+Example:
 ```php
 function foo { 
   // do something
@@ -307,7 +307,7 @@ function foo {
 ### functionInsideLoop 
 Avoid using a count/sizeof function inside a loop.
 
-Exemple:
+Example:
 ```php
 while ($a < count($b)) { 
   // do something
@@ -319,7 +319,7 @@ while ($a < count($b)) {
 ### checkDeprecation 
 Check for deprecated methods in PHP and propose some replacement.
 
-Exemple:
+Example:
 ```php
 split($a);
 ```
@@ -333,7 +333,7 @@ split($a);
 
 Check for the presence of comparison operators that should be replaced by strict comparisons.
 
-Exemple:
+Example:
 ```php
 if ($a != '0')
 
@@ -347,7 +347,7 @@ if ($a !== '0')
 
 Check for methods that have been deprecated and are an alias of another method in PHP.
 
-Exemple:
+Example:
 ```php
 die;
 
