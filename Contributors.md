@@ -16,6 +16,8 @@ Other contributors are:
 * Sylvain Galopin
 * Rodrigo Prado
 * Alexis Côté
+* GuillermoMI
+* Jean-Philippe Quéméner
 
 ## How to contribute
 The prefered way to contribute to the project is by using the [issues](https://github.com/phpcheckstyle/phpcheckstyle/issues) page of the project.
