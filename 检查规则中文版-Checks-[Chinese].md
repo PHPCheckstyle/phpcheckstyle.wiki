@@ -31,44 +31,44 @@
 特殊的函数比如“__construct”不会被检查
 
 ### 保护方法命名
-Activates the testing for protected functions.
+激活保护方法的命名规范检测
 
 ### 私有方法命名
-Activates the testing for private functions (private functions should start with a underscore followed by lowercase, the pattern is customizable).
+激活私有方法的命名规范检测（私有方法应该以一个下划线紧跟一个小写字母开头，匹配规则可以自定义）
 
-### constructorNaming
-Checks the naming of the constructor, the property "naming" can be set to "old" for old PHP constructor style (the name of the class) or to "new" for the new constructor style "__construct()".
+### 构造函数命名
+检查构造函数的命名规范，函数的名字可以依据旧版的php设置为类名，也可以依据新版php设置为“__construct()”
 
-### classNaming
+### 类命名
 Checks to see if the class follows the naming convention (class name has to start with uppercase).
 
-### interfaceNaming 
+### 接口命名 
 Checks to see if the interface follows the naming convention.
 
-### fileNaming
+### 文件命名
 Checks to see if the PHP file name follows the naming convention.
 
-## PHP Tags
+## PHP标签
 
-### noShortPhpCodeTag 
+### 不使用php短标签 
 Tests and reports an error if a short php code open tag is used. Anything other than "&lt;?php" is an error.
 
-### noFileCloseTag 
+### 不使用php结束标签 
 Test if a PHP closing file is present at the end of a file (which is not recommended)
 
-### noFileFinishHTML 
+### 不使用HTML结束标签noFileFinishHTML 
 Test if a file finish with some inner HTML.
 This could be OK for some files likes view (in a MVC framework) but could provoque a "header already sent" error in some cases.
 
-### phpTagsStartLine 
+### php标签首行检查 
 Check the the PHP tags are always at the beginning of a line.
 
-## Comments 
+## 注释
 
-### noShellComments
+### 不要使用shell脚本的注释
 Tests and reports and error if there is a shell/perl style comment (that starts with '#').
 
-### docBlocks
+### docBlocks文档注释
 Tests that every function and class is immediately preceded by a docblock. A property "excludePrivateMembers" can be set if you want to disable docblocks for private member functions. If the docBlocks contains "@inheritdoc" then all the checks are disabled.
 You can also disable the check for some functions by using an exception with the name of the function.
   * Property excludePrivateMembers (true / false)
@@ -76,7 +76,7 @@ You can also disable the check for some functions by using an exception with the
   * Property testParam (true / false)
   * Property testThrow (true / false)
 
-### mandatoryHeader 
+### 强制头部 
 Check for the presence of a mandatory header at the beginning of each file.
 
 ```php 
@@ -86,7 +86,7 @@ Check for the presence of a mandatory header at the beginning of each file.
 ```
 
 
-## Indentation 
+## 缩进 
 
 
 ### indentation
@@ -145,7 +145,7 @@ else {
 ```
 
 
-## Quotes 
+## 引号 
 
 ### preferQuotes
 Defines the prefered style for quotes ("single" or "double").
@@ -175,7 +175,7 @@ Check that there is no space after some tokens.
 * A list of exceptions can be defined for this test.
 
 
-## Metrics 
+## Metrics 度量 
 
 ### lineLength
 Tests for long lines (except for comments) and reports error if a line exceeds the value of "maxLineLength" property.
@@ -203,7 +203,7 @@ Calculates the NPath complexity (see [NPath complexity explained](http://codings
   * Proprety warningLevel (default = 100).
   * Proprety errorLevel(default = 200).
 
-## Prohibited 
+## 被禁止的
 
 ### checkProhibitedFunctions 
 Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for example "exec").
@@ -214,7 +214,7 @@ Checks for prohibited tokens. List the PHP tokens that are forbidden.
 See the list of PHP tokens [here](http://www.php.net/manual/en/tokens.php)
 
 
-## Other 
+## 其他 
 
 
 ### defaultValuesOrder
@@ -277,7 +277,7 @@ Avoid using variable variables (like $$a).
 ### thisInStatic
 $this cannot be used inside a static function.
 
-## Unused 
+## 没有使用的 
 
 ### checkUnusedPrivateFunctions 
 Detect unused private functions (detecting unused public ones is more difficult).
@@ -302,7 +302,7 @@ function foo {
 }
 ```
 
-## Optimisation 
+## 优化 
 
 ### functionInsideLoop 
 Avoid using a count/sizeof function inside a loop.
@@ -314,7 +314,7 @@ while ($a < count($b)) {
 }
 ```
 
-## Deprecation 
+## 弃用的
 
 ### checkDeprecation 
 Check for deprecated methods in PHP and propose some replacement.
@@ -327,7 +327,7 @@ split($a);
 
 * Function split is deprecated since PHP 5.3, use explode($pattern, $string) or preg_split('@'.$pattern.'@', $string) instead
 
-## FindBugs 
+## 发现bug 
 
 ### strictCompare 
 
@@ -341,7 +341,7 @@ if ($a != '0')
 if ($a !== '0')
 ```
 
-## Aliases 
+## 别名 
 
 ### checkAliases 
 
