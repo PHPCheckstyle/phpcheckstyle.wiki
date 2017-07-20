@@ -1,0 +1,361 @@
+# List of available check rules 审查规则的可用列表 
+
+The configuration file used by default is _config/default.xml_. 
+默认的配置文件是 config/default.cfg.xml
+
+You customize this to suit it to specific coding convention by creating a new configuration file and commenting/uncommenting some tests. 
+你可以通过创建一个新的配置文件并且注释某些验证规则或者给某些验证规则取消注释来实现特定的编码规范
+
+For some tests, you can list some exceptions when you don't want the test to be applied.
+对于某些代码审查，你可以列出一些你不希望使用的规则的例外
+
+You can also edit the level of severity of each test by adding a "level" attribute in the XML configuration file.
+你也可以通过给xml配置文件添加“level”属性来控制每个审查的严格性
+
+The list of available tests is detailled below.
+如下是可以使用的验证规则的详细列表
+
+## Naming 命名规范
+
+## constantNaming constant常量命名
+Checks to see if the constant follows the naming convention.
+Constants should only have uppercase letters and underscores.
+
+### variableNaming 变量命名
+Checks to see if the variable follows the naming convention.
+Variables should start with a lowercase or an underscores and should contain only letters.
+
+If you need to be more precise, you can differentiate between :
+  * topLevelVariableNaming : for top level variables
+  * localVariableNaming : for local variables (inside a class)
+  * memberVariableNaming : for member variables (inside a function)
+
+### functionNaming
+Checks to see if the function follows the naming convention.
+Function name has to start with lowercase (the pattern is customizable with a regexp).
+Special functions (like "__construct" are not checked).
+
+### protectedFunctionNaming
+Activates the testing for protected functions.
+
+### privateFunctionNaming
+Activates the testing for private functions (private functions should start with a underscore followed by lowercase, the pattern is customizable).
+
+### constructorNaming
+Checks the naming of the constructor, the property "naming" can be set to "old" for old PHP constructor style (the name of the class) or to "new" for the new constructor style "__construct()".
+
+### classNaming
+Checks to see if the class follows the naming convention (class name has to start with uppercase).
+
+### interfaceNaming 
+Checks to see if the interface follows the naming convention.
+
+### fileNaming
+Checks to see if the PHP file name follows the naming convention.
+
+## PHP Tags
+
+### noShortPhpCodeTag 
+Tests and reports an error if a short php code open tag is used. Anything other than "&lt;?php" is an error.
+
+### noFileCloseTag 
+Test if a PHP closing file is present at the end of a file (which is not recommended)
+
+### noFileFinishHTML 
+Test if a file finish with some inner HTML.
+This could be OK for some files likes view (in a MVC framework) but could provoque a "header already sent" error in some cases.
+
+### phpTagsStartLine 
+Check the the PHP tags are always at the beginning of a line.
+
+## Comments 
+
+### noShellComments
+Tests and reports and error if there is a shell/perl style comment (that starts with '#').
+
+### docBlocks
+Tests that every function and class is immediately preceded by a docblock. A property "excludePrivateMembers" can be set if you want to disable docblocks for private member functions. If the docBlocks contains "@inheritdoc" then all the checks are disabled.
+You can also disable the check for some functions by using an exception with the name of the function.
+  * Property excludePrivateMembers (true / false)
+  * Property testReturn (true / false)
+  * Property testParam (true / false)
+  * Property testThrow (true / false)
+
+### mandatoryHeader 
+Check for the presence of a mandatory header at the beginning of each file.
+
+```php 
+/**
+ * Header : Copyright notice ...
+ */
+```
+
+
+## Indentation 
+
+
+### indentation
+Check the indentation type. If spaces are expected, checks that a line does not contain the tab character and that the number of spaces is correct. If tabs are expected, checks that the line contains no spaces.
+
+### controlStructNeedCurly
+Tests to make sure that every control structure is included within a {} block, even if it is syntactically optional.
+
+### controlStructOpenCurly
+Tests for the location of the open curly bracket for a control structure. Default position is the same line where control statement ends. It can be overridden to position it on a new line by setting the property "position" to "nl". 
+
+* Property position (sl/nl)
+
+Example: open curly bracket on the same line:
+```php 
+if ($ret === false) {
+    // statements
+}
+```
+
+Same example, if the open curly bracket was supposed to be on the new line:
+```php 
+if ($ret === false) 
+{
+    // statements
+}
+```
+
+### controlCloseCurly 
+Checks the position of the close curly brace (Should always be on a new line).
+
+
+### funcDefinitionOpenCurly
+This is similar to "controlStructOpenCurly" explained above. Except that this is for function definition and the default value of "position" is new line ("nl").
+* Property position (sl/nl)
+
+### controlStructElse
+Checks the position of the else after the end of the if statement. 
+* Property position (sl/nl)
+
+Same line :
+```php 
+if ($ret === false) {
+    // statements
+} else {
+}
+```
+
+New line :
+```php
+if ($ret === false) {
+    // statements
+} 
+else {
+}
+```
+
+
+## Quotes 
+
+### preferQuotes
+Defines the prefered style for quotes ("single" or "double").
+
+## Spaces 
+
+### spaceAfterControlStmt
+Tests that the control statements ("if", "else", "while", "for", etc.) are followed by a space before the opening parenthesis. PEAR standard stipulates this to distinguish it from function calls.
+
+### noSpaceAfterFunctionName
+Check that there is no space after a function name in a function call.
+
+### checkWhiteSpaceAfter
+heck for the (required) presence of a white space after some tokens (like ,). 
+* A list of exceptions can be defined for this test.
+
+### checkWhiteSpaceBefore
+Check for the (required) presence of a white space before some tokens.
+* A list of exceptions can be defined for this test.
+
+### noSpaceBeforeToken 
+Check that there is no space before before some tokens.
+* A list of exceptions can be defined for this test.
+
+### noSpaceAfterToken
+Check that there is no space after some tokens.
+* A list of exceptions can be defined for this test.
+
+
+## Metrics 
+
+### lineLength
+Tests for long lines (except for comments) and reports error if a line exceeds the value of "maxLineLength" property.
+* Proprety maxLineLength (default = 80).
+
+### functionLength
+Checks that the lenght (in lines) of a function doesn't pass the max value.
+  * Proprety maxLength (default = 150).
+
+### functionMaxParameters
+Checks for excessive parameters in a function declaration.
+  * Proprety maxParameters(default = 4).
+
+### cyclomaticComplexity
+Calculates a simple cyclomatic complexity value for the functions.
+The level of complexity that raise a warning or an error can be defined.
+See [Cyclomatic Complexity](http://www.aivosto.com/project/help/pm-complexity.html)
+
+  * Proprety warningLevel (default = 10).
+  * Proprety errorLevel(default = 20).
+
+### npathComplexity
+Calculates the NPath complexity (see [NPath complexity explained](http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/)).
+
+  * Proprety warningLevel (default = 100).
+  * Proprety errorLevel(default = 200).
+
+## Prohibited 
+
+### checkProhibitedFunctions 
+Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for example "exec").
+See the list of PHP functions [here](http://www.php.net/manual/en/indexes.php)
+
+### checkProhibitedTokens 
+Checks for prohibited tokens. List the PHP tokens that are forbidden.
+See the list of PHP tokens [here](http://www.php.net/manual/en/tokens.php)
+
+
+## Other 
+
+
+### defaultValuesOrder
+Tests that all the arguments of a function with default values are placed at the end of the list of arguments.
+
+### checkSilencedError 
+Checks for silenced function calls.
+* A list of exceptions can be defined for this test.
+
+### encapsedVariablesInsideString 
+Checks for encapsed variables inside a String like "$a".
+
+### avoidPassingReferences 
+Checks for functions have some passed by reference parameters.
+
+### showTODOs 
+Extracts the TODO from the comments and add them in the report.
+
+### useBooleanOperators 
+Tests for the presence of boolean operators (AND or OR) and recommend to replace them with boolean operators (&& or ||).
+
+### checkEmptyBlock 
+Check empty block like if ($a) {}
+* A list of exceptions can be defined for this test.
+
+### checkEmptyStatement 
+Check empty statement ( ;; )
+
+### checkHeredoc 
+Check for the presence of heredoc.
+
+### needBraces 
+Check for braces around code blocs (if, else, elseif, do, while, for, foreach).
+
+### switchNeedDefault 
+Switch need a default value.
+
+### switchCaseNeedBreak 
+Switch case should have a break.
+
+### switchDefaultOrder 
+Switch default value should be at the end.
+
+### checkUnaryOperator 
+Avoid using unary operators (++) inside a control statement.
+With the exception of for iterators, all variable incrementation or decrementation should occur in their own toplevel statement to increase readability.
+* A list of exceptions can be defined for this test.
+
+### checkInnerAssignment 
+With inner assignments it is difficult to see all places where a variable is set.
+With the exception of for iterators, all assignments should occur in their own toplevel statement to increase readability.  
+* A list of exceptions can be defined for this test.
+
+### oneClassPerFile 
+Check that there is only one class declaration per PHP file.
+
+### variableVariable
+Avoid using variable variables (like $$a).
+
+### thisInStatic
+$this cannot be used inside a static function.
+
+## Unused 
+
+### checkUnusedPrivateFunctions 
+Detect unused private functions (detecting unused public ones is more difficult).
+
+### checkUnusedVariables 
+Detect unused variables.
+This one is a bit experimental and can generate false positives (variables declared in one class and used in another one for example).
+
+### checkUnusedFunctionParameters 
+Detect unused function parameters.
+If the docBlocks of the function contains "@inheritdoc" then this check is disabled.
+
+### checkUnusedCode 
+Detect unused code (after return or throw).
+
+Example:
+```php
+function foo { 
+  // do something
+  return;
+  // do something else
+}
+```
+
+## Optimisation 
+
+### functionInsideLoop 
+Avoid using a count/sizeof function inside a loop.
+
+Example:
+```php
+while ($a < count($b)) { 
+  // do something
+}
+```
+
+## Deprecation 
+
+### checkDeprecation 
+Check for deprecated methods in PHP and propose some replacement.
+
+Example:
+```php
+split($a);
+```
+
+
+* Function split is deprecated since PHP 5.3, use explode($pattern, $string) or preg_split('@'.$pattern.'@', $string) instead
+
+## FindBugs 
+
+### strictCompare 
+
+Check for the presence of comparison operators that should be replaced by strict comparisons.
+
+Example:
+```php
+if ($a != '0')
+
+// should be
+if ($a !== '0')
+```
+
+## Aliases 
+
+### checkAliases 
+
+Check for methods that have been deprecated and are an alias of another method in PHP.
+
+Example:
+```php
+die;
+
+// should be
+exit()
+```
