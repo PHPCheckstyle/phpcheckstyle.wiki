@@ -1,46 +1,39 @@
-# List of available check rules 审查规则的可用列表 
+# 审查规则的可用列表 
 
-The configuration file used by default is _config/default.xml_. 
 默认的配置文件是 config/default.cfg.xml
 
-You customize this to suit it to specific coding convention by creating a new configuration file and commenting/uncommenting some tests.
 你可以通过创建一个新的配置文件并且注释某些验证规则或者给某些验证规则取消注释来实现特定的编码规范.
 
-For some tests, you can list some exceptions when you don't want the test to be applied.
 对于某些代码审查，你可以列出一些你不希望使用的规则的例外.
 
-You can also edit the level of severity of each test by adding a "level" attribute in the XML configuration file.
 你也可以通过给xml配置文件添加“level”属性来控制每个审查的严格性.
 
-The list of available tests is detailled below.
 如下是可以使用的验证规则的详细列表.
 
-## Naming 命名规范
+## 命名规范
 
-### constantNaming 常量命名
-Checks to see if the constant follows the naming convention.
-Constants should only have uppercase letters and underscores.
-检查常量是否符合命名规范.常量命名只能包含字母和下划线.
+### 常量命名
+检查常量是否符合命名规范.常量命名应该只能包含大写字母和下划线.
 
 
-### variableNaming 变量命名
-Checks to see if the variable follows the naming convention.
-Variables should start with a lowercase or an underscores and should contain only letters.
+### 变量命名
+检查变量是否符合命名规范。
+变量命名应该以小写字母或者下划线开头并且只包含字母
 
-If you need to be more precise, you can differentiate between :
-  * topLevelVariableNaming : for top level variables
-  * localVariableNaming : for local variables (inside a class)
-  * memberVariableNaming : for member variables (inside a function)
+如果你想更精确的检查，可以通过下面这些来进行区分：
+  * topLevelVariableNaming : 顶级变量命名
+  * localVariableNaming : 局部变量命名(在类中)
+  * memberVariableNaming : 成员变量命名 (在方法或函数中)
 
-### functionNaming
-Checks to see if the function follows the naming convention.
-Function name has to start with lowercase (the pattern is customizable with a regexp).
-Special functions (like "__construct" are not checked).
+### 函数命名
+检查函数的命名是否符合命名规范
+函数的名字一定要以小写字母开头（匹配规则是通过一个正则来自定义的）
+特殊的函数比如“__construct”不会被检查
 
-### protectedFunctionNaming
+### 保护方法命名
 Activates the testing for protected functions.
 
-### privateFunctionNaming
+### 私有方法命名
 Activates the testing for private functions (private functions should start with a underscore followed by lowercase, the pattern is customizable).
 
 ### constructorNaming
