@@ -17,11 +17,11 @@ The list of available tests is detailled below.
 
 ## Naming 命名规范
 
-## constantNaming constant常量命名
+### constantNaming 常量命名
 Checks to see if the constant follows the naming convention.
 Constants should only have uppercase letters and underscores.
-检查常量是否符合命名规范.
-常量命名只能包含字母和下划线.
+检查常量是否符合命名规范.常量命名只能包含字母和下划线.
+
 
 ### variableNaming 变量命名
 Checks to see if the variable follows the naming convention.
