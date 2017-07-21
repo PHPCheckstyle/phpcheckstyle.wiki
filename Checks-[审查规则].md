@@ -75,8 +75,8 @@
 
 ### 构造函数命名
 检查构造函数的命名规范。（通过设置value的值为new或old来选择）
-old————函数的名字与类名保持一致
-new————“__construct()”
+* old————函数的名字与类名保持一致
+* new————“__construct()”
 
 ### 类命名
 检查类的命是否符合命名规范。
@@ -99,30 +99,31 @@ new————“__construct()”
 必须使用"&lt;?php"来开始一段php代码，短标签或者其他任何形式都不允许
 
 ### 不使用php结束标签 
-Test if a PHP closing file is present at the end of a file (which is not recommended)
+判断文件结尾是否存在一个php结束标签
 
-### 不使用HTML结束标签noFileFinishHTML 
+### 不使用HTML结束标签noFileFinishHTML
+判断是否以内置html代码结束文件（视图是ok的但是可能会报“header already sent”错误）
 Test if a file finish with some inner HTML.
-This could be OK for some files likes view (in a MVC framework) but could provoque a "header already sent" error in some cases.
 
 ### php标签首行检查 
-Check the the PHP tags are always at the beginning of a line.
+php标签要永远在一行的开头
+
 
 ## 注释
 
-### 不要使用shell脚本的注释
-Tests and reports and error if there is a shell/perl style comment (that starts with '#').
+### 不要使用shell脚本风格注释
+检查是否包含shell/perl风格的注释（以#开头），禁止使用这种注释
 
 ### docBlocks文档注释
-Tests that every function and class is immediately preceded by a docblock. A property "excludePrivateMembers" can be set if you want to disable docblocks for private member functions. If the docBlocks contains "@inheritdoc" then all the checks are disabled.
-You can also disable the check for some functions by using an exception with the name of the function.
-  * Property excludePrivateMembers (true / false)
-  * Property testReturn (true / false)
-  * Property testParam (true / false)
-  * Property testThrow (true / false)
-
+检查每个函数和类之前是否都包含一个docBlock注释。
+如果docBlocks包含"@inheritdoc" 那么所有的检查都会关闭。通过配置下面这些熟悉你可以配置检查的规则
+  * Property excludePrivateMembers (true / false)（如果你想取消对私有方法的检查可以设置“excludePrivateMembers”属性为true）
+  * Property testReturn (true / false)（是否检查返回值）
+  * Property testParam (true / false)（是否检查参数）
+  * Property testThrow (true / false)（是否检查抛出异常）
+  * __toString方法不需要注释
 ### 强制头部 
-Check for the presence of a mandatory header at the beginning of each file.
+可以设置在文件的开头有一个强制的头部注释
 
 ```php 
 /**
@@ -134,25 +135,23 @@ Check for the presence of a mandatory header at the beginning of each file.
 ## 缩进 
 
 
-### indentation
-Check the indentation type. If spaces are expected, checks that a line does not contain the tab character and that the number of spaces is correct. If tabs are expected, checks that the line contains no spaces.
+### 缩进indentation
+检查缩进类型。如果设置的为空格，那么会检查不包含tab字符，并且空格的数量是对的。如果设置的tab字符，那么会检查不包含空格。
 
-### controlStructNeedCurly
-Tests to make sure that every control structure is included within a {} block, even if it is syntactically optional.
+### 控制结构包含花括号controlStructNeedCurly
+检查确保每一个控制结构在一个 {}内, 即使它只是可选的.
 
-### controlStructOpenCurly
-Tests for the location of the open curly bracket for a control structure. Default position is the same line where control statement ends. It can be overridden to position it on a new line by setting the property "position" to "nl". 
-
-* Property position (sl/nl)
-
-Example: open curly bracket on the same line:
+### 控制结构起始花括号controlStructOpenCurly
+检查起始花括号在控制结果中的位置。默认的位置是与控制语句同一行挨着控制语句。你可以设置它在新的一行通过修改position属性为“nl”.
+* sl same line 同一行 
+* nl next line 下一行
+示例: 起始花括号在同一行:
 ```php 
 if ($ret === false) {
     // statements
 }
 ```
-
-Same example, if the open curly bracket was supposed to be on the new line:
+同样的例子, 如果设置为在下一行:
 ```php 
 if ($ret === false) 
 {
@@ -160,19 +159,17 @@ if ($ret === false)
 }
 ```
 
-### controlCloseCurly 
-Checks the position of the close curly brace (Should always be on a new line).
+### 控制结构结束花括号controlCloseCurly 
+检查控制结构结束花括号的位置（应该在新的一行）
 
 
-### funcDefinitionOpenCurly
-This is similar to "controlStructOpenCurly" explained above. Except that this is for function definition and the default value of "position" is new line ("nl").
-* Property position (sl/nl)
+### 函数定义的起始花括号funcDefinitionOpenCurly
+与上面类似，不过函数定义的起始花括号位置默认是在下一行
 
-### controlStructElse
-Checks the position of the else after the end of the if statement. 
-* Property position (sl/nl)
+### 控制结果的else语句位置controlStructElse
+检查else语句的默认位置
 
-Same line :
+同一行 :
 ```php 
 if ($ret === false) {
     // statements
@@ -180,7 +177,7 @@ if ($ret === false) {
 }
 ```
 
-New line :
+新的一行:
 ```php
 if ($ret === false) {
     // statements
