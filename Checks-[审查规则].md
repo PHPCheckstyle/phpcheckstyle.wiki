@@ -4,21 +4,57 @@
 
 你可以通过创建一个新的配置文件并且注释某些验证规则或者给某些验证规则取消注释来实现特定的编码规范.
 
-对于某些代码审查，你可以列出一些你不希望使用的规则的例外.
+对于某些代码审查，你可以列出一些你不希望使用的规则的例外(exception).
 
-你也可以通过给xml配置文件添加“level”属性来控制每个审查的严格性.
+你也可以通过给xml配置文件添加“level”属性来控制每个审查的报警级别（error 错误， warning 警告， info 通知）.
 
-如下是可以使用的验证规则的详细列表.
+如下是依据default配置文件得到的可以使用的验证规则.
 
 ## 命名规范
 
+### php内置函数
+对于php系统的内置函数不做命名规范的检查，默认包含这些方法
+__construct
+__destruct
+__call
+__get
+__set
+__isset
+__unset
+__sleep
+__wakeup
+__toString
+__clone
+__autoload
+__invoke
+__callStatic
+
+### php内置变量
+对于php系统内置的全局变量也不做命名规范检查，包括这些变量
+$this
+$_GET
+$_POST
+$_FILES
+$_COOKIE
+$_SESSION
+$_ENV
+$_SERVER
+$_REQUEST
+$HTTP_GET_VARS
+$HTTP_POST_VARS
+$HTTP_SERVER_VARS
+$HTTP_ENV_VARS
+$HTTP_SESSION_VARS
+
+
 ### 常量命名
-检查常量是否符合命名规范.常量命名应该只能包含大写字母和下划线.
+检查常量是否符合命名规范.常量命名只能包含大写字母和下划线及数字，而且必须以大写字母开头.
+可以通过修改正则来控制验证条件
 
 
 ### 变量命名
 检查变量是否符合命名规范。
-变量命名应该以小写字母或者下划线开头并且只包含字母
+变量命名应该以小写字母或者下划线开头并且只包含字母、数字和下划线
 
 如果你想更精确的检查，可以通过下面这些来进行区分：
   * topLevelVariableNaming : 顶级变量命名
@@ -27,31 +63,40 @@
 
 ### 函数命名
 检查函数的命名是否符合命名规范
-函数的名字一定要以小写字母开头（匹配规则是通过一个正则来自定义的）
+函数的名字一定要以小写字母开头（匹配规则是通过一个正则来自定义的，可以修改正则表达式更新验证规则）
 特殊的函数比如“__construct”不会被检查
 
 ### 保护方法命名
-激活保护方法的命名规范检测
+激活保护方法的命名规范检测。验证规则同函数
 
 ### 私有方法命名
-激活私有方法的命名规范检测（私有方法应该以一个下划线紧跟一个小写字母开头，匹配规则可以自定义）
+激活私有方法的命名规范检测。
+私有方法应该以一个下划线紧跟一个小写字母开头，匹配规则可以自定义
 
 ### 构造函数命名
-检查构造函数的命名规范，函数的名字可以依据旧版的php设置为类名，也可以依据新版php设置为“__construct()”
+检查构造函数的命名规范。（通过设置value的值为new或old来选择）
+old————函数的名字与类名保持一致
+new————“__construct()”
 
 ### 类命名
-Checks to see if the class follows the naming convention (class name has to start with uppercase).
+检查类的命是否符合命名规范。
+类的命名必须以大写字母开始。
 
 ### 接口命名 
-Checks to see if the interface follows the naming convention.
+检查接口的命名规范。
+接口命名规范与类相同
 
 ### 文件命名
-Checks to see if the PHP file name follows the naming convention.
+检查php文件名是否符合命名规范。
+必须以字母开头，且只能包含字母、数字、下划线（_）、和点(.)
+
+### 局部变量长度
+长度限制条件：length>=2 && lenght <=30。以下4个变量是例外:i,j,k(用于循环），e（用于异常$e）
 
 ## PHP标签
 
-### 不使用php短标签 
-Tests and reports an error if a short php code open tag is used. Anything other than "&lt;?php" is an error.
+### 不使用php短标签
+必须使用"&lt;?php"来开始一段php代码，短标签或者其他任何形式都不允许
 
 ### 不使用php结束标签 
 Test if a PHP closing file is present at the end of a file (which is not recommended)
