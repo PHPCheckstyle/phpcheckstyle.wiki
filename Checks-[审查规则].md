@@ -101,8 +101,8 @@
 ### 不使用php结束标签 
 判断文件结尾是否存在一个php结束标签
 
-### 不使用HTML结束标签noFileFinishHTML
-判断是否以内置html代码结束文件（视图是ok的但是可能会报“header already sent”错误）
+### 不使用内联HTML元素结束标签noFileFinishHTML
+判断是否以内联html元素结束文件（视图是ok的但是可能会报“header already sent”错误）
 Test if a file finish with some inner HTML.
 
 ### php标签首行检查 
