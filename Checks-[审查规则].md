@@ -189,45 +189,47 @@ else {
 
 ## 引号 
 
-### preferQuotes
+### 优先的引号preferQuotes
+定义优先的引号类型（单引号或者双引号）
 Defines the prefered style for quotes ("single" or "double").
 
-## Spaces 
+## 空格 
 
-### spaceAfterControlStmt
-Tests that the control statements ("if", "else", "while", "for", etc.) are followed by a space before the opening parenthesis. PEAR standard stipulates this to distinguish it from function calls.
+### 控制语句之后的空格spaceAfterControlStmt
+判断控制语句("if", "else", "while", "for", 等.)之后紧跟一个空格在左圆括号之前。PEAR标准规定了这个，但是函数调用不适用。 
 
-### noSpaceAfterFunctionName
-Check that there is no space after a function name in a function call.
+### 函数名后面不要空格noSpaceAfterFunctionName
+检查函数调用时函数名后面没有空格
 
 ### checkWhiteSpaceAfter
-heck for the (required) presence of a white space after some tokens (like ,). 
-* A list of exceptions can be defined for this test.
+检查某些符号（比如：, : ）之后有一个空格
+* 可以定义一个例外列表.
 
 ### checkWhiteSpaceBefore
-Check for the (required) presence of a white space before some tokens.
-* A list of exceptions can be defined for this test.
+检查某些符号之前有一个空格
+* 可以定义一个例外列表.
 
 ### noSpaceBeforeToken 
-Check that there is no space before before some tokens.
+检查某些符号之前没有空格
 * A list of exceptions can be defined for this test.
 
 ### noSpaceAfterToken
-Check that there is no space after some tokens.
+检查某些符合之后没有空格
 * A list of exceptions can be defined for this test.
 
 
 ## Metrics 度量 
 
-### lineLength
-Tests for long lines (except for comments) and reports error if a line exceeds the value of "maxLineLength" property.
-* Proprety maxLineLength (default = 80).
+### 行的长度lineLength
+如果行的长度超过最大长度会报错（对于注释例外）
+* Proprety maxLineLength (default = 80).（设置该属性控制最大行长度，默认80）
 
-### functionLength
-Checks that the lenght (in lines) of a function doesn't pass the max value.
-  * Proprety maxLength (default = 150).
+### 函数的长度functionLength
+检查函数的行数确保不超过最大行数
+  * Proprety maxLength (default = 150).（设置该属性控制函数最大行数，默认150）
 
-### functionMaxParameters
+### 函数最大参数个数functionMaxParameters
+
 Checks for excessive parameters in a function declaration.
   * Proprety maxParameters(default = 4).
 
