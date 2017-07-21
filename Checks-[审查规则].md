@@ -290,82 +290,89 @@ See the list of PHP tokens [here](http://www.php.net/manual/en/tokens.php)
 
 
 ### 函数参数默认值顺序defaultValuesOrder
-Tests that all the arguments of a function with default values are placed at the end of the list of arguments.
+检测函数所有包含默认值的参数是否在参数列表的最后
 
-### checkSilencedError 
+### 无报警错误？（不知道怎么翻译了...）checkSilencedError 
 Checks for silenced function calls.
 * A list of exceptions can be defined for this test.
 
-### encapsedVariablesInsideString 
+### 包含变量的字符串encapsedVariablesInsideString 
 Checks for encapsed variables inside a String like "$a".
 
 ### avoidPassingReferences 
+避免通过引用传递参数
 Checks for functions have some passed by reference parameters.
 
 ### showTODOs 
+从注释中提取TODO把他们添加到报告中
 Extracts the TODO from the comments and add them in the report.
 
 ### useBooleanOperators 
+使用bool运算符&& 或者 ||而不是 and 或or
 Tests for the presence of boolean operators (AND or OR) and recommend to replace them with boolean operators (&& or ||).
 
 ### checkEmptyBlock 
+检查空括号，比如 if($a){}
 Check empty block like if ($a) {}
 * A list of exceptions can be defined for this test.
 
 ### checkEmptyStatement 
+检查空语句（比如  ;;）
 Check empty statement ( ;; )
 
-### checkHeredoc 
+### 检查定界符checkHeredoc 
 Check for the presence of heredoc.
 
-### needBraces 
+### 需要括号needBraces
+块状代码需要被括号包起来
 Check for braces around code blocs (if, else, elseif, do, while, for, foreach).
 
 ### switchNeedDefault 
-Switch need a default value.
+switch必须要有一个default值
 
 ### switchCaseNeedBreak 
-Switch case should have a break.
+switch的case必须要有break语句
 
 ### switchDefaultOrder 
-Switch default value should be at the end.
+Switch默认值必须在最后
 
-### checkUnaryOperator 
-Avoid using unary operators (++) inside a control statement.
-With the exception of for iterators, all variable incrementation or decrementation should occur in their own toplevel statement to increase readability.
-* A list of exceptions can be defined for this test.
+### 检查一元运算符checkUnaryOperator 
+不要在控制语句中使用一元运算符（如 ++ ）。除了for循环，所有的变量增加或者变量减小应该发生在他们的顶级语句中，以此增加可读性
+* 可以定义例外列表（默认的有for）.
 
-### checkInnerAssignment 
-With inner assignments it is difficult to see all places where a variable is set.
-With the exception of for iterators, all assignments should occur in their own toplevel statement to increase readability.  
-* A list of exceptions can be defined for this test.
+### 检查内部（隐性）赋值checkInnerAssignment
+在一个隐性赋值中很难找到一个变量是在哪里赋值的。除了迭代器（for循环），所有的赋值都应该在顶级语句中进行，以此增加可读性。
 
-### oneClassPerFile 
-Check that there is only one class declaration per PHP file.
+### 一个文件一个类oneClassPerFile 
+检测一个php文件中只包含一个类声明
 
-### variableVariable
-Avoid using variable variables (like $$a).
+### 检查空文件checkEmptyFile
 
-### thisInStatic
-$this cannot be used inside a static function.
+### “变变量”variableVariable
+避免使用变变量（比如 $aa）
+
+### this变量不能在静态方法中使用thisInStatic
+$this变量不能在静态方法中使用
 
 ## 没有使用的 
 
 ### checkUnusedPrivateFunctions 
+侦测没有使用的私有方法（检测没有使用的公有方法更难）
 Detect unused private functions (detecting unused public ones is more difficult).
 
-### checkUnusedVariables 
-Detect unused variables.
+### 检查没有使用的变量checkUnusedVariables 
+这个有点实验性的，可能产生负面效果（比如：在一个类里面声明的变量，在另外一个类里面使用了）
 This one is a bit experimental and can generate false positives (variables declared in one class and used in another one for example).
 
-### checkUnusedFunctionParameters 
-Detect unused function parameters.
+### 检测没有使用的函数参数checkUnusedFunctionParameters 
+如果函数的docBlocks包含了"@inheritdoc" 那么该检测将不会执行.
 If the docBlocks of the function contains "@inheritdoc" then this check is disabled.
 
-### checkUnusedCode 
+### 检测没有使用的代码checkUnusedCode 
+检测没有使用的代码（在return或者throw之后）
 Detect unused code (after return or throw).
 
-Example:
+例如：
 ```php
 function foo { 
   // do something
@@ -376,10 +383,11 @@ function foo {
 
 ## 优化 
 
-### functionInsideLoop 
+### 循环语句里的函数functionInsideLoop 
+避免在循环中使用count/sizeof函数
 Avoid using a count/sizeof function inside a loop.
 
-Example:
+例如:
 ```php
 while ($a < count($b)) { 
   // do something
@@ -388,24 +396,59 @@ while ($a < count($b)) {
 
 ## 弃用的
 
-### checkDeprecation 
+### 检查弃用的函数checkDeprecation 
+检查弃用的函数，并推荐新的替代函数
 Check for deprecated methods in PHP and propose some replacement.
 
-Example:
+例如:
 ```php
 split($a);
 ```
 
-
-* Function split is deprecated since PHP 5.3, use explode($pattern, $string) or preg_split('@'.$pattern.'@', $string) instead
+* 函数split自从PHP 5.3就被弃用, 使用explode($pattern, $string) 或者 preg_split('@'.$pattern.'@', $string)来替代
+* old="call_user_method" new="call_user_func"     version="4.1"
+* old="call_user_method_array" new="call_user_func_array"     version="4.1"
+* old="define_syslog_variables" new="none"   version="5.4"
+* old="dl" new="extension_loaded" version="5.3"
+* old="ereg" new="preg_match('@'.$pattern.'@', $string)"    version="5.3"
+* old="eregi" new="preg_match('@'.$pattern.'@i', $string)"    version="5.3"
+* old="ereg_replace" new="preg_replace('@'.$pattern.'@', $string)" version="5.3"
+* old="eregi_replace" new="preg_replace('@'.$pattern.'@i', $string)" version="5.3"
+* old="import_request_variables" new="none" version="5.4"
+* old="magic_quotes_runtime" new="none" version="5.3"
+* old="set_magic_quotes_runtime" new="none" version="5.3"
+* old="mcrypt_generic_end" new="mcrypt_generic_deinit" version="5.4"
+* old="mysql_list_dbs" new="none" version="5.4"
+* old="mysql_db_query" new="mysql_select_db and mysql_query" version="5.3"
+* old="mysql_escape_string" new="mysql_real_escape_string" version="5.3"
+* old="mysqli_bind_param" new="mysqli_stmt_bind_param" version="5.4"
+* old="mysqli_bind_result" new="mysqli_stmt_bind_result" version="5.4"
+* old="mysqli_client_encoding" new="mysqli_character_set_name" version="5.4"
+* old="mysqli_fetch" new="mysqli_stmt_fetch" version="5.4"
+* old="mysqli_param_count" new="mysqli_stmt_param_count" version="5.4"
+* old="mysqli_get_metadata" new="mysqli_stmt_result_metadata" version="5.4"
+* old="mysqli_send_long_data" new=" mysqli_stmt_send_long_data" version="5.4"
+* old="session_register" new="$_SESSION" version="5.3"
+* old="session_unregister" new="$_SESSION" version="5.3"
+* old="session_is_registered" new="$_SESSION" version="5.3"
+* old="set_socket_blocking" new="stream_set_blocking" version="5.3"
+* old="split" new="explode($pattern, $string) or preg_split('@'.$pattern.'@', $string)" version="5.3"
+* old="spliti" new="preg_split('@'.$pattern.'@i', $string)" version="5.3"
+* old="sql_regcase" new="none" version="5.3"
+* old="$HTTP_GET_VARS" new="$_GET" version="5.3"
+* old="$HTTP_POST_VARS" new="$_POST" version="5.3"
+* old="$HTTP_COOKIE_VARS" new="$_COOKIE" version="5.3"
+* old="$HTTP_SERVER_VARS" new="$_SERVER" version="5.3"
+* old="$HTTP_ENV_VARS" new="$_ENV" version="5.3"
+* old="$HTTP_SESSION_VARS" new="$_SESSION" version="5.3"
 
 ## 发现bug 
 
-### strictCompare 
-
+### 严格比较strictCompare 
+检查应该被替换成严格比较的比较运算符
 Check for the presence of comparison operators that should be replaced by strict comparisons.
 
-Example:
+例如:
 ```php
 if ($a != '0')
 
@@ -416,13 +459,34 @@ if ($a !== '0')
 ## 别名 
 
 ### checkAliases 
-
+检查弃用的方法并提供一个实现同样功能方法的函数
 Check for methods that have been deprecated and are an alias of another method in PHP.
 
-Example:
+例如:
 ```php
 die;
 
 // should be
 exit()
 ```
+
+* old="chop" new="rtrim()" 
+* old="close" new="closedir()" 
+* old="die" new="exit()" 
+* old="dir" new="getdir()" 
+* old="doubleval" new="floatval()" 
+* old="fputs" new="fwrite()" 
+* old="ini_alter" new="ini_set()" 
+* old="is_double" new="is_float()" 
+* old="is_integer" new="is_int()" 
+* old="is_long" new="is_int()" 
+* old="is_real" new="is_float()" 
+* old="is_writeable" new="is_writable()" 
+* old="join" new="implode()" 
+* old="key_exists" new="array_key_exists()" 
+* old="magic_quotes_runtime" new="set_magic_quotes_runtime()" 
+* old="pos" new="current()" 
+* old="rewind" new="rewinddir()" 
+* old="show_source" new="highlight_file()" 
+* old="sizeof" new="count()" 
+* old="strchr" new="strstr()" 
