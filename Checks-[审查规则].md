@@ -31,20 +31,20 @@
 
 ### php内置变量
 对于php系统内置的全局变量也不做命名规范检查，包括这些变量
-$this
-$_GET
-$_POST
-$_FILES
-$_COOKIE
-$_SESSION
-$_ENV
-$_SERVER
-$_REQUEST
-$HTTP_GET_VARS
-$HTTP_POST_VARS
-$HTTP_SERVER_VARS
-$HTTP_ENV_VARS
-$HTTP_SESSION_VARS
+* $this
+* $_GET
+* $_POST
+* $_FILES
+* $_COOKIE
+* $_SESSION
+* $_ENV
+* $_SERVER
+* $_REQUEST
+* $HTTP_GET_VARS
+* $HTTP_POST_VARS
+* $HTTP_SERVER_VARS
+* $HTTP_ENV_VARS
+* $HTTP_SESSION_VARS
 
 
 ### 常量命名
