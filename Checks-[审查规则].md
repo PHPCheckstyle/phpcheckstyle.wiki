@@ -14,20 +14,20 @@
 
 ### php内置函数
 对于php系统的内置函数不做命名规范的检查，默认包含这些方法
-__construct
-__destruct
-__call
-__get
-__set
-__isset
-__unset
-__sleep
-__wakeup
-__toString
-__clone
-__autoload
-__invoke
-__callStatic
+* __construct
+* __destruct
+* __call
+* __get
+* __set
+* __isset
+* __unset
+* __sleep
+* __wakeup
+* __toString
+* __clone
+* __autoload
+* __invoke
+* __callStatic
 
 ### php内置变量
 对于php系统内置的全局变量也不做命名规范检查，包括这些变量
