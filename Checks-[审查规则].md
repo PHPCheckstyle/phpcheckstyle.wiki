@@ -229,39 +229,67 @@ Defines the prefered style for quotes ("single" or "double").
   * Proprety maxLength (default = 150).（设置该属性控制函数最大行数，默认150）
 
 ### 函数最大参数个数functionMaxParameters
+检查函数声明的参数个数是否在限制内
+  * Proprety maxParameters(default = 4).（设置该属性控制函数的最大参数数量，默认4）
 
-Checks for excessive parameters in a function declaration.
-  * Proprety maxParameters(default = 4).
-
-### cyclomaticComplexity
-Calculates a simple cyclomatic complexity value for the functions.
-The level of complexity that raise a warning or an error can be defined.
+### 圈复杂度cyclomaticComplexity
+计算圈复杂度，达到了设定的数字会导致警告或错误。用来衡量一个模块判定结构的复杂程度，数量上表现为独立现行路径条数。
+计算公式为：V(G)=e-n+2。其中，e表示控制流图中边的数量，n表示控制流图中节点的数量。其实，圈复杂度的计算还有更直观的方法，因为圈复杂度所反映的是“判定条件”的数量，所以圈复杂度实际上就是等于判定节点的数量再加上1，也即控制流图的区域数，对应的计算公式为：V(G)=区域数=判定节点数+1。
 See [Cyclomatic Complexity](http://www.aivosto.com/project/help/pm-complexity.html)
 
-  * Proprety warningLevel (default = 10).
-  * Proprety errorLevel(default = 20).
+  * Proprety warningLevel (default = 10).（警告级别 10）
+  * Proprety errorLevel(default = 20).（错误基本 20）
 
-### npathComplexity
-Calculates the NPath complexity (see [NPath complexity explained](http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/)).
+### Npath复杂度npathComplexity
+计算一个方法可能执行的路径总和
+Calculates the NPath complexity 
+(see [NPath complexity explained](http://codingswag.ghost.io/cyclomatic-and-npath-complexity-explained/)).
 
-  * Proprety warningLevel (default = 100).
-  * Proprety errorLevel(default = 200).
+  * Proprety warningLevel (default = 100).（警告级别100）
+  * Proprety errorLevel(default = 200).（错误级别200）
 
 ## 被禁止的
 
-### checkProhibitedFunctions 
-Checks for prohibited functions. List the functions that are forbidden in a project for safety reasons (like for example "exec").
+### 检查禁用的函数checkProhibitedFunctions 
+检查被禁用的函数，基于安全考虑项目中有些函数要被禁用。默认列表
 See the list of PHP functions [here](http://www.php.net/manual/en/indexes.php)
+* system
+* echo
+* print_r
+* var_dump
+* dl
+* exec
+* die
+* phpinfo
+* unlink
+* delete
+* sql_regcase
+* passthru
+* magic_quotes_runtime
+* set_magic_quotes_runtime
+* define_syslog_variables
 
-### checkProhibitedTokens 
-Checks for prohibited tokens. List the PHP tokens that are forbidden.
+### 检查被禁用的记号checkProhibitedTokens 
+下列标记被禁用
 See the list of PHP tokens [here](http://www.php.net/manual/en/tokens.php)
+
+* T_BAD_CHARACTER
+* T_DECLARE
+* T_ENDDECLARE
+* T_ENDFOR
+* T_ENDFOREACH
+* T_ENDIF
+* T_ENDSWITCH
+* T_ENDWHILE
+* T_HALT_COMPILER
+* T_OLD_FUNCTION
+* T_PRINT
 
 
 ## 其他 
 
 
-### defaultValuesOrder
+### 函数参数默认值顺序defaultValuesOrder
 Tests that all the arguments of a function with default values are placed at the end of the list of arguments.
 
 ### checkSilencedError 
