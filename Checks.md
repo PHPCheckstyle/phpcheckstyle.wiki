@@ -155,6 +155,9 @@ Defines the prefered style for quotes ("single" or "double").
 ### spaceAfterControlStmt
 Tests that the control statements ("if", "else", "while", "for", etc.) are followed by a space before the opening parenthesis. PEAR standard stipulates this to distinguish it from function calls.
 
+### noSpaceAfterControlStmt
+Tests that the control statements ("if", "else", "while", "for", etc.) are NOT followed by a space before the opening parenthesis.
+
 ### noSpaceAfterFunctionName
 Check that there is no space after a function name in a function call.
 
